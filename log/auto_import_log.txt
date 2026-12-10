@@ -1,0 +1,52 @@
+2026-08-24 15:25:20 | INFO | Bắt đầu Auto Import PRIME | Ngày: 20260823 | Folder: C:\Users\HYV\Documents\safdsadf
+2026-08-24 15:25:20 | SUCCESS | Ngày: 20260823 | Inserted: 222 | Deleted: 222 | Tier và Alarm đã được xử lý theo PrimeImportService hiện tại.
+2026-08-25 08:05:40 | INFO | Bắt đầu Auto Import PRIME | Ngày: 20260824 | Folder: C:\Users\HYV\Documents\safdsadf
+2026-08-25 08:05:41 | ERROR | Không tìm thấy file log ngày 2026-08-24 trong folder đã chọn.
+2026-08-25 08:05:41 | TRACEBACK | Traceback (most recent call last):
+  File "D:\Python Project\Aging_Tool_v1.0.3-master\auto_import_main.py", line 263, in main
+    return run_auto_import(
+        database_path=(
+            arguments.database
+        )
+    )
+  File "D:\Python Project\Aging_Tool_v1.0.3-master\auto_import_main.py", line 227, in run_auto_import
+    result = service.import_folder(
+        root_folder=log_folder,
+        business_date=target_date,
+    )
+  File "D:\Python Project\Aging_Tool_v1.0.3-master\services\prime_import_service.py", line 161, in import_folder
+    stage_result = self.log_reader.stage_folder(
+        root_folder=root_folder,
+        business_date=business_date,
+    )
+  File "D:\Python Project\Aging_Tool_v1.0.3-master\services\prime_log_reader.py", line 86, in stage_folder
+    raise ValueError(
+    ...<2 lines>...
+    )
+ValueError: Không tìm thấy file log ngày 2026-08-24 trong folder đã chọn.
+2026-08-26 08:08:42 | INFO | Bắt đầu Auto Import PRIME | Ngày: 20260825 | Folder: C:\Users\HYV\Documents\safdsadf
+2026-08-26 08:08:43 | ERROR | Không tìm thấy file log ngày 2026-08-25 trong folder đã chọn.
+2026-08-26 08:08:43 | TRACEBACK | Traceback (most recent call last):
+  File "D:\Python Project\Aging_Tool_v1.0.3-master\auto_import_main.py", line 263, in main
+    return run_auto_import(
+        database_path=(
+            arguments.database
+        )
+    )
+  File "D:\Python Project\Aging_Tool_v1.0.3-master\auto_import_main.py", line 227, in run_auto_import
+    result = service.import_folder(
+        root_folder=log_folder,
+        business_date=target_date,
+    )
+  File "D:\Python Project\Aging_Tool_v1.0.3-master\services\prime_import_service.py", line 83, in import_folder
+    stage_result = self.log_reader.stage_folder(
+        root_folder=root_folder,
+        business_date=business_date,
+    )
+  File "D:\Python Project\Aging_Tool_v1.0.3-master\services\prime_log_reader.py", line 86, in stage_folder
+    raise ValueError(
+    ...<2 lines>...
+    )
+ValueError: Không tìm thấy file log ngày 2026-08-25 trong folder đã chọn.
+2026-08-28 08:06:41 | SKIPPED | Auto Import đang tắt.
+2026-08-29 08:03:31 | SKIPPED | Auto Import đang tắt.

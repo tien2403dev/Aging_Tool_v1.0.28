@@ -1,0 +1,180 @@
+14.08
+Khởi tạo project
+tạo các bảng dữ liệu
+import prime data và cum data
+=========================================
+15.08
+thêm các bảng dữ liệu cho bộ lọc
+tạo giao diện bộ lọc
+16.08
+chỉnh sửa lại giao diện bộ lọc, bỏ filter date
+tạo bảng và biểu đồ cum yield theo thời gian
+18.08
+thêm cột tier cho 2 bảng cum và prime, thêm bộ lọc tier lọc dữ liệu cum, thêm bản thống kê yield daily by eqp
+19.08
+vẽ biểu đồ cum yield daily by eqp
+tạo bảng và vẽ biểu đồ prime yield daily by eqp
+20.08
+xây dựng tab yield eqp
+xây dựng tab yield slot by date, yield slot by eqp
+21.08
+tab yield eqp: tạo bảng và biểu đồ prime yield aging by product, bảng prime yield model by scrapcode, tạo thêm bộ lọc model để vẽ biểu đồ prime yield aiging by product
+thay đôi import excel sang import log
+thay đổi cơ chế import, khi import ngày 20 mà trong file bị lẫn dòng của ngày 19 thì vẫn import các dòng ngày 19 vào database của ngày 19, nếu import lại ngày 20 thì ngày 20 sẽ bị xóa
+(ngày được chọn trên giao diện là ngày bị xóa tất cả dữ liệu nếu đã tồn tại trong db) ngoài ra sẽ kiểm tra các dòng ngày 19 bị lẫn trong file ngày 20 nếu đã tồn tại trong db ngày 19 thì
+sẽ xóa các dòng đó đi và import lại
+22.08
+*LƯU Ý:
+lấy log prime ngày 20 lấy log cum ngày 20 đến 8h sáng (h lấy gần nhất) ngày 21 để lọc được hết tier
+có lot chạy ngày 20 nhưng tới 22 mới trackout
+*hiện tại đang có những lot xuất hiện trong cum ngày 20 và prime ngày 20 nhưng không đưa ra được tier (do trong file log ngày 20, lot đó có 1 dòng thuộc ngày 19, nên tất cả lot đó của ngày 20 bị NULL tier
+
+Chỉnh sửa: khi import cum ngày 20 thì tính lại tier ngược lại 4 ngày là (17, 18, 19, 20),
+import prime ngày 19 sẽ có cả log ngày 18 thì cần kiểm tra cum ngày 18 19 20 21 22
+loại bỏ tier null khi hiển thị bộ lọc và truy vấn (trong database vẫn có)
+
+tạo alarm khi slot phát sinh lỗi 2 lần trong 1 ngày hoặc 2 lần liên tiếp trong các ngày khác nhau
+cách tính: nếu import log prime ngày 21, slot đó fail = 1, ngày 20 không chạy (slot đó ko có dữ liệu), ngày 19 fail = 1 --> đưa ra alarm(vì đây là 2 lần liên tiếp) (date là ngày gần nhất tức là ngày 21)
+nếu import log prime ngày 21, slot đó fail, xong lần chạy liền trước của slot đó pass --> không xét cac ngày trước đó nữa (vì không fail liên tiếp)
+đưa dữ liệu lên bảng các cột DATE, EQP, CHAMBER, SLOT, START DATETIME(ngày giờ lỗi lần 1), END DATETIME (ngày giờ lỗi lần 2), FAIL QTY, SCRAP CODE (phân tách nhau bằng dấu phẩy), MODEL, LOTID (phân tách nhau bằng dấu phẩy)
+Bảng này phụ thuộc các bộ lọc From, To, Tỉer
+Khi click vào dòng trong bảng alarm sẽ mở ra 1 cửa sổ dialog hiện lịch sử fail của slot đó trong toàn bộ thời gian có trong bảng prime_data (ko dựa vào date trên bộ lọc), các cột cần có là DATE, TIME, MODEL, LOTID, SCRAP, FAIL QTY (hiện tất cả các dòng fail)
+tiêu đề là slot fail history: EQP: {EQP} CHAMBER: {CHAMBER} SLOT: {SLOT}
+
+24.08
+thay đổi cơ chế import thư viện, sau khi mở xong giao diện lên, tiến hành import các thư viện cần thiết, không để apply filter mới import.
+thêm popup loading khi bấm apply filter
+thêm tab file management: quản lý file prime, file cum, xuất dữ liệu excel, tạo file import tự động hàng ngày
+
+25.08
+tạo file launcher, mỗi lần mở app thì kiem tra phien ban tren server co trung voi o duoi may khong neu khong trùng thì sẽ copy về máy để chạy (chỉ copy các file cần thieets)
+Khi người đầu tiên bấm Launcher:
+Launcher thấy chưa có DB sẽ Kiểm tra có allow_create_database.flag
+
+Đổi tên thành database_initializing.flag để ngăn máy khác tạo đồng thời.
+Mở Aging_Yield.exe với quyền cho phép tạo DB.
+main.py gọi initialize_database().
+Sau khi tạo schema thành công, xóa database_initializing.flag.
+Từ lần sau, nếu DB mất mà không có allow_create_database.flag, Launcher báo lỗi và không tạo lại.
+tạo shortcat trỏ tới launcher
+Thêm ưu tiên các scrapcode hay gặp lõi nhieuf lên dầu bộ lọc scrapcode
+ 26.08 
+ thêm tab send mail: tạo bảng sender, receiver, nút testlogin, nút customize email
+27.08
+them nút send mail đã gửi được mail, hiển thị lịch sử gửi mail lên bảng
+
+28.08
+Thêm file gửi mail tự động
+sửa tiêu đề cho bảng trong tab yield_slot_tab, thay đổi các scrapcode hay gặp
+thay đổi đọc log file prime (lấy 7 ký tự đầu tên file -> lấy phần đầu tiên trước dấu gạch dưới của tên file)
+29.08
+Sửa chỉ import thư viện cho chức năng gửi mail khi đã mở xong giao diện
+ghi log chi tiết cho chức năng tự động gửi mail, thêm icon vào main, thay hiệu ứng loading, cố định header bảng dinh
+
+31.08
+Thay đổi cách build alarm, không xóa tất cả từ đầu xong build lại
+
+3.9
+---tạo alarm không cần sử dụng tier
+---chỉ gửi mail với các scrapcode ưu tiên trong bộ lọc
+---tạo alarm theo cùng model
+5.9
+sửa export log prime lấy tất cả tier null
+thêm chế độ dark mode và light mode
+
+7.9
+thêm nút export danh sách alarm ra file excel
+thêm bộ lọc model sử dụng cho tất cả các bảng phụ thuộc, bỏ khung ở model
+
+8.9
+thêm  lưu status, date complete, engineer vào bảng alarm
+sửa tạo alarm trường hợp
+04/09	MZWLO3T8HCLS-01AGG-JZ7	MZWLO	FAIL
+05/09	MZWL615THBLF-00B07-TV9	MZWL6	FAIL
+06/09	MZWLO3T8HCLS-01AGG-JZ7	MZWLO	FAIL
+tạo alarm vì fail 2 lần liên tiếp, chèn giữa model khác nhưng vẫn là fail
+gửi mail tất cả các slot alarm không sử dụng điều kiện scrap ưu tiên nữa
+mỗi lần gửi mail check lại slot fail của 3 ngày trước để không bị bỏ sót
+hiện tại ngày 7 import log ngày 6 -> dẫn đến 1 alarm phát sinh trong ngày 5 (vì trong log ngày 6 có chứa dòng của ngày 5) do đó slot fail đó của ngày 5 ko được gửi vì ngày
+hiện tại là ngày 7 chỉ check slot fail của ngày 6 để gửi email -> cần sửa khi gửi mail sẽ check slot fail của 3 ngày trước xem có bỏ sót slot nào không
+ĐÃ CẬP NHẬT CODE TỚI ĐÂY
+
+9.9
+sửa lại nguồn lấy log, cấu trúc folder
+thêm bộ lọc cho bảng alarm, sửa bảng alarm ko phụ thuộc lọc model trên bộ lọc chính
+thêm chức năng import log ngày hiện tại (setup mỗi giờ chạy 1 lần)
+gửi mail kiểm tra thêm slot fail ngày hiện tại (setup mỗi giờ chạy 1 lần)
+sửa status từ đã tiến hành sang đã hoàn thành
+***
+
+10.09
+bỏ lựa chọn ở cột engineer, để viết tay, thay đổi màu cho các status tuon ứng
+
+
+--import dữ liệu từ tháng 8 vào database
+--thêm monitoring 5 lần liên tục tính từ sau thời gian date complete, nếu ko ok  lại quay lại cảnh báo chưa thực hiện
+
+**cần xem lại import cum, khi import có chứa 1 ít của ngaỳ hôm trước thif bị xóa hết cả cum ngày hôm trước
+
+
+**QUY TẮC TẠO ALARM VÀ GỬI MAIL HIỆN TẠI
+KHI IMPORT PRIME LOG TẠO ALARM LUÔN, ALARM KHÔNG DỰA VÀO TIER, ALARM TẠO KHI LỖI 2 LÀN LIÊN TIẾP VÀ CÙNG 1 MODEL
+GỬI MAIL ĐỐI VỚI CÁC SLOT FAIL SCRAP CODE NẰM TRONG DANH SÁCH ƯU TIÊN
+
+
+[2026-09-22 11:00:12 GMT+7] Aging — Tạo báo cáo TPC
+
+Nội dung mới của lần cập nhật này:
+- Thêm trang Báo cáo TPC trong Report; giữ Tra cứu SLOT hiện có.
+- Chọn TPC cố định 1–120 và Chamber CB1/CB2; tự đổi TPC sang hai slot.
+- Chọn khoảng ngày trọn ngày và EQP; tự tải xem trước trên worker nền.
+- Chamber chỉ là nhãn, Serial No luôn trống; dùng cách thống kê PRIME hiện tại của Aging.
+- Thêm nhiều nhóm vào một báo cáo; cập nhật mục trùng, lên/xuống theo cả TPC, xóa mục/xóa hết.
+- Làm mới các mục đã thêm, giữ thứ tự và CB; nhấp đúp xem log slot.
+- Copy toàn bộ có định dạng HTML hoặc dữ liệu TSV; Ctrl+C trong các bảng mới.
+- Xuất Excel nền có ô gộp, viền, màu YLD, ngày/số/tỷ lệ đúng kiểu dữ liệu.
+- Slot thiếu log vẫn có dòng và để trống kết quả; số 0 thật được giữ nguyên.
+- Kết nối truy vấn TPC chỉ đọc, đóng sau mỗi tác vụ; không thay schema hoặc dữ liệu.
+- Khóa thao tác cập nhật báo cáo khi đang tải/xuất; chống thêm kết quả xem trước cũ và bảo vệ đóng app khi worker đang chạy.
+- Bổ sung 4 bài kiểm tra hồi quy đã đạt; đối chiếu mẫu với database Aging và kiểm tra index truy vấn.
+
+File sửa:
+  ui/tabs/report_tab.py
+File thêm:
+  ui/widgets/tpc_report_builder.py
+  services/tpc_report_service.py
+  workers/tpc_report_worker.py
+  tests/test_tpc_report.py
+Tài liệu lần này:
+  read.md
+  changelog.txt
+
+Không kèm nội dung lịch sử thay đổi cũ.
+
+
+[2026-09-22 12:56:21 GMT+7] Cập nhật Report TPC theo phản hồi giao diện
+
+- Từ ngày/Đến ngày cho phép chọn giờ, phút, giây và truy vấn đúng khoảng thời gian.
+- Ghi nhớ khoảng giờ của từng mục khi làm mới hoặc xem chi tiết; thêm trùng cập nhật cả khoảng giờ.
+- Tăng chiều cao ô chọn và các dòng dropdown EQP; thu gọn nút TPC.
+- Dialog TPC chia 6 cột dọc 1–20, 21–40, 41–60, 61–80, 81–100, 101–120.
+- Kẻ viền phân ô TPC, cho bấm toàn bộ ô; tăng kích thước nút Áp dụng/Hủy.
+- Bỏ lựa chọn Chamber; TPC 1–60 tự hiện CB1, 61–120 tự hiện CB2. CB không tham gia lọc SQL.
+- Copy có định dạng, copy dữ liệu và Ctrl+C ở bảng TPC không lấy hàng tiêu đề.
+- File Excel vẫn giữ tiêu đề; xuất thành công hiện thông báo kèm đường dẫn.
+
+Chỉ sửa 2 file:
+  ui/widgets/tpc_report_builder.py
+  services/tpc_report_service.py
+
+Kiểm tra đạt:
+- Biên thời gian đầu/cuối, khoảng nhiều ngày và giữ khoảng giờ khi làm mới/thêm lại/xem chi tiết.
+- Ranh giới TPC 60/61 tự xác định CB1/CB2.
+- Vị trí 6 cột và bấm vùng trống của ô bằng QtTest.
+- Clipboard không tiêu đề; Excel có tiêu đề; thông báo thành công chứa đường dẫn.
+- Kiểm tra trực quan giao diện Qt offscreen trên Linux.
+Chưa thử trực tiếp Windows/ổ mạng thực tế. Không thay database hoặc chức năng khác.
+
+
+
+
